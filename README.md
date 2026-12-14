@@ -23,7 +23,7 @@ Teacher: Ms Raheela Ambrin
 - AI-assisted recommendations (Google Gemini, with rule-based fallback)
 - CNIC verification and admin approval of ads
 - Dark mode, instalment (EMI) calculator and password strength meter
-- WhatsApp contact button, share link, recently viewed vehicles and back-to-top button
+- Contact button, share link, recently viewed vehicles and back-to-top button
 - Notifications, toast messages, loading placeholders and responsive layout
 
 ## Visual Programming concepts used
