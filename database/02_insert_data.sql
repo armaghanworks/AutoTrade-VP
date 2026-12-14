@@ -155,7 +155,7 @@ INSERT INTO Notifications (user_id, notif_type, message, target_link) VALUES (1,
 
 -- ---------------------------------------------------------------- Rentals (demo)
 INSERT INTO Vehicles (vehicle_id, owner_id, category_id, location_id, title, brand, model_name, model_year, listing_type, rent_price_per_day, rent_min_days, rent_max_days, fuel_average, kilometers, fuel_type, body_type, seats, engine_cc, description, photo_url)
-  VALUES (19, 2, 1, 11, 'Suzuki Cultus VXL 2019 (for rent)', 'Suzuki', 'Cultus VXL', 2019, 'RENT', 6000, 1, 14, 16, 52000, 'Petrol', 'Hatchback', 4, NULL, 'Clean and economical, ideal for city trips. CNIC and driving licence required at pickup.', NULL);
+  VALUES (19, 2, 1, 11, 'Suzuki Cultus VXL 2019 (for rent)', 'Suzuki', 'Cultus VXL', 2019, 'RENT', 6000, 1, 14, 16, 52000, 'Petrol', 'Hatchback', 4, NULL, 'Clean and economical, ideal for city trips. CNIC and driving licence required at pickup.', 'https://i.redd.it/jjakwdqmzcnf1.jpg?w=600');
 INSERT INTO Vehicles (vehicle_id, owner_id, category_id, location_id, title, brand, model_name, model_year, listing_type, rent_price_per_day, rent_min_days, rent_max_days, fuel_average, kilometers, fuel_type, body_type, seats, engine_cc, description, photo_url)
   VALUES (20, 2, 1, 13, 'Toyota Corolla GLi 2017 (for rent)', 'Toyota', 'Corolla GLi', 2017, 'RENT', 9500, 2, 21, 12, 88000, 'Petrol', 'Sedan', 5, NULL, 'Comfortable for family trips and weddings. Fuel is on the renter.', NULL);
 INSERT INTO Vehicles (vehicle_id, owner_id, category_id, location_id, title, brand, model_name, model_year, listing_type, rent_price_per_day, rent_min_days, rent_max_days, fuel_average, kilometers, fuel_type, body_type, seats, engine_cc, description, photo_url)
