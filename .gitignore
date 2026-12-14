@@ -1,0 +1,18 @@
+# Dependencies and output
+node_modules/
+coverage/
+
+# Secrets and local data (never commit these)
+.env
+*.pem
+*.key
+backend/data/
+backend/uploads/
+uploads/
+
+# Logs, editor and OS files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
