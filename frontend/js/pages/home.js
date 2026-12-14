@@ -7,6 +7,18 @@ const CFG = {
   Bike: { min: 0, max: 50000000, step: 50000, budget: 300000, fmin: 0, fmax: 80, fuel: 45 },
 };
 
+// Loads the ads remembered by the details page; ads that are gone or no longer live are skipped.
+async function showRecent(root, isCurrent) {
+  let ids = [];
+  try { ids = JSON.parse(localStorage.getItem('at_recent')) || []; } catch (e) { return; }
+  const ads = (await Promise.all(ids.map((id) => api.get(`/vehicles/${id}`).catch(() => null)))).filter((v) => v && v.status === 'ACTIVE');
+  const box = $('#recent', root);
+  if (!ads.length || !box || !isCurrent()) return;
+  box.innerHTML = `<div class="wrap"><div class="section-head"><div><h2>Recently viewed</h2></div></div>
+    <div class="grid-cards">${ads.map((v) => vehicleCard(v)).join('')}</div></div>`;
+  box.hidden = false;
+}
+
 export default async function home({ root, go, isCurrent }) {
   const [vehicles, rentals, stats] = await Promise.all([api.get('/vehicles?sort=newest&listingType=SALE'), api.get('/vehicles?sort=newest&listingType=RENT'), api.get('/stats')]);
   if (!isCurrent()) return;
@@ -54,6 +66,8 @@ export default async function home({ root, go, isCurrent }) {
     </div>
   </section>
 
+  <section class="section" id="recent" style="padding-bottom:0" hidden></section>
+
   <section class="section">
     <div class="wrap">
       <div class="section-head"><div><h2>Just listed</h2><p>Fresh ads that an admin has approved, newest first.</p></div><a class="btn btn-ghost" href="#/browse">See all ${vehicles.length}</a></div>
@@ -97,6 +111,8 @@ export default async function home({ root, go, isCurrent }) {
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="#/sell">Post your vehicle</a><a class="btn btn-ghost-light" href="#/sell?type=rent">Rent it out</a></div>
     </div></div>
   </section>`;
+
+  showRecent(root, isCurrent);
 
   // ---- match console (works on the ads already loaded in the page) ----
   let type = 'Car';
