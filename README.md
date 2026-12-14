@@ -13,7 +13,8 @@ Teacher: Ms Raheela Ambrin
 ## Features
 
 - Buy and rent listings shown as visual cards, with a Car/Bike toggle
-- Keyword search, price presets, minimum and maximum price, and sorting
+- Keyword search with suggestions, price slider and presets, brand and year filters, and sorting
+- Compare two vehicles side by side, full-screen photo view, and Load more
 - Location search with place suggestions, "Use my location" and distance filter
 - Sell form with drag-and-drop photo upload and live preview card
 - My ads page with status tabs, edit, delete, deactivate and Mark as sold
@@ -45,7 +46,7 @@ Teacher: Ms Raheela Ambrin
 | Database | Oracle (node-oracledb, Thin mode) |
 | Security | bcrypt, JSON Web Tokens, HMAC for CNIC numbers |
 | AI | Google Gemini API (optional) |
-| Tests | Jest and Supertest (186 tests) |
+| Tests | Jest and Supertest (187 tests) |
 
 ## Project structure
 

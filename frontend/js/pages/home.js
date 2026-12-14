@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { esc, icon, money, vehicleCard, artSvg, heroArt, bindRange, toast, $ } from '../ui.js';
+import { esc, icon, money, vehicleCard, artSvg, heroArt, bindRange, toast, suggestions, suggestBox, $ } from '../ui.js';
 import { state, catId } from '../store.js';
 
 const CFG = {
@@ -38,6 +38,7 @@ export default async function home({ root, go, isCurrent }) {
           <a class="btn btn-ghost-light" href="#/browse?type=RENT">${icon('key', 17)} Rent a vehicle</a>
           <a class="btn btn-ghost-light" href="#/sell">Sell or rent out yours</a>
         </div>
+        <form class="hero-search hero-in d2" id="hero-find" role="search"><input class="input" type="search" name="q" list="kw-home" placeholder="Search Corolla, Honda, 125" aria-label="Search vehicles" autocomplete="off"><datalist id="kw-home">${suggestions(vehicles)}</datalist><button class="btn btn-gold" type="submit">Search</button></form>
         <div class="hero-ledger hero-in d2">
           <div><strong class="num">${stats.activeAds}</strong><span>vehicles live</span></div>
           <div><strong class="num">${stats.verifiedUsers}</strong><span>verified sellers</span></div>
@@ -113,7 +114,8 @@ export default async function home({ root, go, isCurrent }) {
   </section>`;
 
   showRecent(root, isCurrent);
-
+  $('#hero-find', root).addEventListener('submit', (e) => { e.preventDefault(); go(`/browse?q=${encodeURIComponent(e.target.q.value.trim())}`); });
+  suggestBox($('#hero-find input', root));
   // ---- match console (works on the ads already loaded in the page) ----
   let type = 'Car';
   const budget = $('#c-budget', root);

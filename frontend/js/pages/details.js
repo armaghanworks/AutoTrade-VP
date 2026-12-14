@@ -1,5 +1,6 @@
 import { api } from '../api.js';
-import { esc, icon, money, moneyFull, km, ago, vehicleArt, verifiedBadge, statusBadge, bookingBadge, confirmDialog, toast, $, $$, showFieldErrors, isRent, priceHtml, fmtDay, fmtRange, fmtWeekday, addDaysTo, daysBetween } from '../ui.js';
+import { esc, icon, money, moneyFull, km, ago, vehicleArt, verifiedBadge, statusBadge, bookingBadge, confirmDialog, toast, $, $$, showFieldErrors, isRent, priceHtml, fmtDay, fmtRange, fmtWeekday, addDaysTo, daysBetween, lightbox } from '../ui.js';
+import { markCards } from '../cardActions.js';
 import { mountCalendar } from '../calendar.js';
 import { mountThread } from '../negotiation.js';
 import { mountBookingChat } from '../bookingchat.js';
@@ -191,7 +192,7 @@ export default async function details({ root, params, query, go, isCurrent }) {
     <a class="back" href="#/browse">${icon('back', 18)} Back to browse</a>
     <div class="detail">
       <div>
-        <div class="gallery">${vehicleArt(v)}</div>
+        <div class="gallery">${vehicleArt(v)}<button type="button" class="zoom" id="zoom" aria-label="View full screen">View full screen</button></div>
         ${availabilityPanel()}
         <div class="panel" style="margin-top:26px">
           <h2>Details</h2>
@@ -212,11 +213,14 @@ export default async function details({ root, params, query, go, isCurrent }) {
           ${contactLine()}</div></div>
         <div class="offer-box" style="margin-top:22px"><h3>${u && u.role === 'admin' ? 'Admin actions' : isOwner ? 'Manage your ad' : rent ? 'Book this vehicle' : 'Make an offer'}</h3>${rent ? `<div class="asking">${moneyFull(v.rentPricePerDay)} per day</div>` : `<div class="asking">Asking ${moneyFull(v.price)}</div>`}${offerPanel()}</div>
         ${wishPanel()}
+        ${v.status === 'ACTIVE' ? `<button class="btn btn-ghost btn-block" type="button" data-compare="${v.id}" aria-pressed="false" style="margin-top:12px">Compare</button>` : ''}
         ${v.status === 'ACTIVE' ? '<button class="btn btn-ghost btn-block" type="button" id="share" style="margin-top:12px">Copy share link</button>' : ''}
       </aside>
     </div></div>`;
 
   bindEmi();
+  $('.gallery', root).addEventListener('click', () => lightbox(v));
+  markCards();
 
   const shareBtn = $('#share', root);
   if (shareBtn) {
